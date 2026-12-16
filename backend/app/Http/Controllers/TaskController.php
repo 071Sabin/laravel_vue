@@ -91,7 +91,7 @@ class TaskController extends Controller
         Cache::put('tasks', $tasks);
 
         return response()->noContent();
-    }
+    }  
 
     /**
      * Display the specified resource.
