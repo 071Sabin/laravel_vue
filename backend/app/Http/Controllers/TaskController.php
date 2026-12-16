@@ -79,7 +79,7 @@ class TaskController extends Controller
         return response()->json([
             'data' => $newTask
         ], 201);
-    }
+    } 
 
     /**
      * Remove the specified resource from storage.
