@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, computed, reactive } from "vue";
 import api from "./api/client";
+import TaskItem from "./components/TaskItem.vue"
 
 const tasks = ref([]);
 const loading = ref(false);
@@ -96,16 +97,13 @@ onMounted(fetchTasks);
     <p v-else-if="filteredTasks.length === 0">No matching tasks found.</p>
     <ul v-else>
       <!-- <li v-for="task in tasks" :key="task.id">{{ task.title }} ({{ task.status }}) - {{ task.priority }}</li> -->
-      <li v-for="task in filteredTasks" :key="task.id">
-        {{ task.title }} ({{ task.status }}) - {{ task.priority }}
-        <button @click="deleteTask(task.id)">Delete</button>
-      </li>
+       <TaskItem :key="task.id" :task="task" v-for="task in filteredTasks" @delete="deleteTask" />
     </ul>
 
     <p>Showing {{ filteredTasks.length }} of {{ tasks.length }} tasks ({{completedCount}} done)</p>
 
     <p v-if="validationErrors.title">{{ validationErrors.title[0] }}</p>
-    <!-- <p v-if="valdiationErorrs.priority">{{ validationErrors.priority[0] }}</p> -->
+    <p v-if="validationErrors.priority">{{ validationErrors.priority[0] }}</p>
 
       <form @submit.prevent="createTask">
         <input type="text" v-model="form.title">

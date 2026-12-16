@@ -38,12 +38,6 @@ class TaskController extends Controller
                 'status' => 'todo',
                 'priority' => 'low',
             ],
-            [
-                'id' => 5,
-                'title' => 'dont write anything',
-                'status' => 'nope',
-                'priority' => 'highest',
-            ],
         ]);
 
         return response()->json([
@@ -91,7 +85,7 @@ class TaskController extends Controller
         Cache::put('tasks', $tasks);
 
         return response()->noContent();
-    }  
+    }
 
     /**
      * Display the specified resource.
